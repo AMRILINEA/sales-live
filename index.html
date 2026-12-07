@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f2f4f7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a0f1a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#020617" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Linea">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -35,6 +35,42 @@ button,input{font:inherit;color:inherit}
 .lbl{font-size:13px;font-weight:600;color:var(--mut)}
 .pos{color:var(--pos)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+/* PREMIUM DARK (UI UX Pro Max: Financial Dashboard → OLED dark + glass; bg #020617, card #0E1223, accent #22C55E) */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;
+--bg:#020617;--card:rgba(17,24,43,.62);--ink:#F8FAFC;--mut:#94A3B8;--dim:#64748B;--ln:rgba(148,163,184,.14);--soft:rgba(148,163,184,.08);
+--navy:#0E1223;--navy2:#22C55E;--pos:#22C55E;--neg:#F87171;--acc:#F8FAFC;--bar:rgba(34,197,94,.28)}
+body{background:#020617}
+body::before{content:"";position:fixed;inset:-20% -20% auto -20%;height:75vh;z-index:-1;pointer-events:none;
+ background:radial-gradient(40% 45% at 20% 20%,rgba(34,197,94,.22),transparent 70%),radial-gradient(45% 50% at 85% 10%,rgba(99,102,241,.22),transparent 70%),radial-gradient(35% 40% at 60% 55%,rgba(20,184,166,.12),transparent 70%);
+ filter:blur(10px);animation:aur 18s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translate3d(0,4%,0) scale(1.08)}}
+.top{background:linear-gradient(#020617 55%,transparent)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.ib{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#F8FAFC}
+.ib.on{background:#22C55E;border-color:#22C55E;color:#04130a}
+.bal{background:linear-gradient(135deg,rgba(255,255,255,.10),rgba(255,255,255,.03))!important;border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:0 30px 60px -30px rgba(34,197,94,.35)}
+.bal .amt{font-size:clamp(38px,11.5vw,50px);background:linear-gradient(180deg,#fff 30%,#b9f6cf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.bal .k,.bal .alt,.cell span,.cell small{color:#94A3B8!important}
+.cells{border-top-color:rgba(255,255,255,.08)!important}.cell+.cell{border-left-color:rgba(255,255,255,.08)!important}
+.cell.sel{background:rgba(34,197,94,.08)!important}
+.card,.list{background:var(--card);border:1px solid rgba(255,255,255,.07);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.globe{background:linear-gradient(180deg,rgba(17,24,43,.7),rgba(2,6,23,.4))!important;border:1px solid rgba(255,255,255,.07)}
+.seg{background:rgba(255,255,255,.05)!important}.seg button[aria-pressed=true]{background:rgba(255,255,255,.12)!important;color:#fff!important;box-shadow:none!important}
+.chips button[aria-pressed=true],.gchips button.all[aria-pressed=true]{background:#F8FAFC!important;color:#020617!important}
+.gchips button{background:rgba(255,255,255,.05)!important}.gchips button[aria-pressed=true]{border-color:#22C55E!important}
+.missed{background:linear-gradient(135deg,#16a34a,#22C55E)!important;color:#04130a!important;box-shadow:0 12px 30px -12px rgba(34,197,94,.6)}.missed svg{fill:#04130a!important}
+nav{background:rgba(10,14,28,.72)!important;border:1px solid rgba(255,255,255,.08)!important;left:14px!important;right:14px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;border-radius:24px;max-width:440px;margin:0 auto;padding-bottom:0!important;backdrop-filter:blur(20px)}
+nav button[aria-current=true]{color:#22C55E!important}
+main{padding-bottom:calc(110px + env(safe-area-inset-bottom))!important}
+.toast,.sheet{background:rgba(17,24,43,.92)!important;border:1px solid rgba(255,255,255,.1)!important;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.toast .t b,.sheet h3{color:#F8FAFC!important}
+.sheet .btn,.btn{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.1);color:#F8FAFC}
+.btn.pri{background:#22C55E!important;border-color:#22C55E!important;color:#04130a!important}
+.f input,.sh input{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.1)!important;color:#F8FAFC}
+.rk.r1{background:#22C55E!important;color:#04130a!important;border-color:#22C55E!important}
+.tx .ic.sys{background:rgba(255,255,255,.05)!important;border-color:rgba(255,255,255,.08)!important}
+.big{background:linear-gradient(180deg,#fff 40%,#cbd5e1);-webkit-background-clip:text;background-clip:text;color:transparent}
 </style>
 </head>
 <body>
@@ -436,7 +472,13 @@ function drawBars(){
   const svg=$("bsvg"),W=svg.clientWidth,H=svg.clientHeight;if(!W||!pts.length)return;
   const n=pts.length,mx=Math.max(1,...pts.map(p=>p.v)),gap=n>20?2:n>10?4:8,bw=(W-gap*(n-1))/n;
   const grid=[.25,.5,.75,1].map(f=>`<line x1="0" x2="${W}" y1="${(H-(H-6)*f).toFixed(1)}" y2="${(H-(H-6)*f).toFixed(1)}" stroke="var(--ln)" stroke-dasharray="2 4"/>`).join("");
-  svg.innerHTML=pts.map((p,i)=>{const h=Math.max(2,(p.v/mx)*(H-6)),x=i*(bw+gap);return`<rect x="${x}" y="${H-h}" width="${bw}" height="${h}" rx="${Math.min(4,bw/3)}" fill="${i===n-1?"var(--navy2)":"var(--bar)"}"/><rect class="hit" data-i="${i}" x="${x-gap/2}" y="0" width="${bw+gap}" height="${H}" fill="transparent"/>`}).join("")+`<line x1="0" x2="${W}" y1="${H-.5}" y2="${H-.5}" stroke="var(--ln)"/>`;
+  if(n>8&&!(S.per==="12m"||S.per==="all")){
+    const X=i=>4+i*(W-8)/(n-1),Y=v=>H-4-(v/mx)*(H-14);let d=`M${X(0)},${Y(pts[0].v)}`;
+    for(let i=1;i<n;i++){const x0=X(i-1),y0=Y(pts[i-1].v),x1=X(i),y1=Y(pts[i].v),cx=(x0+x1)/2;d+=` C${cx},${y0} ${cx},${y1} ${x1},${y1}`}
+    svg.innerHTML=`<defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22C55E" stop-opacity=".35"/><stop offset="1" stop-color="#22C55E" stop-opacity="0"/></linearGradient><filter id="gl" x="-10%" y="-50%" width="120%" height="200%"><feGaussianBlur stdDeviation="4"/></filter></defs>
+    <path d="${d} L${X(n-1)},${H} L${X(0)},${H}Z" fill="url(#ag)"/><path d="${d}" fill="none" stroke="#22C55E" stroke-width="5" opacity=".45" filter="url(#gl)"/><path d="${d}" fill="none" stroke="#4ade80" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="${X(n-1)}" cy="${Y(pts[n-1].v)}" r="4.5" fill="#22C55E" stroke="#020617" stroke-width="2"/>`+pts.map((p,i)=>`<rect class="hit" data-i="${i}" x="${X(i)-W/n/2}" y="0" width="${W/n}" height="${H}" fill="transparent"/>`).join("");return}
+  svg.innerHTML=pts.map((p,i)=>{const h=Math.max(2,(p.v/mx)*(H-6)),x=i*(bw+gap);return`<rect x="${x}" y="${H-h}" width="${bw}" height="${h}" rx="${Math.min(4,bw/3)}" fill="${i===n-1?"#22C55E":"rgba(34,197,94,.3)"}"/><rect class="hit" data-i="${i}" x="${x-gap/2}" y="0" width="${bw+gap}" height="${H}" fill="transparent"/>`}).join("")+``;
 }
 new ResizeObserver(drawBars).observe($("bsvg"));
 $("bsvg").addEventListener("pointermove",e=>{const r=e.target.closest(".hit");if(!r)return;const p=pts[+r.dataset.i],tip=$("tip"),W=$("bsvg").clientWidth;
@@ -452,13 +494,13 @@ function drawGlobe(now){
   if(gc.width!==Math.round(W*dpr)){gc.width=Math.round(W*dpr);gc.height=Math.round(H*dpr)}
   gx.setTransform(dpr,0,0,dpr,0,0);gx.clearRect(0,0,W,H);if(!window.d3)return;
   const R=Math.min(W,H)/2-12,pr=d3.geoOrthographic().scale(R).translate([W/2,H/2]).rotate(rot).clipAngle(90),path=d3.geoPath(pr,gx);
-  gx.beginPath();path({type:"Sphere"});const sg=gx.createRadialGradient(W/2-R*.35,H/2-R*.45,R*.1,W/2,H/2,R);sg.addColorStop(0,"#163a63");sg.addColorStop(1,"#0e2a4a");gx.fillStyle=sg;gx.fill();
+  gx.beginPath();path({type:"Sphere"});const sg=gx.createRadialGradient(W/2-R*.35,H/2-R*.45,R*.1,W/2,H/2,R);sg.addColorStop(0,"#0f1a33");sg.addColorStop(1,"#050a18");gx.fillStyle=sg;gx.fill();
   
-  if(world){gx.beginPath();path(world.land);gx.fillStyle="#2c5482";gx.fill();gx.beginPath();path(world.borders);gx.strokeStyle="rgba(12,35,64,.7)";gx.lineWidth=.6;gx.stroke()}
-  gx.beginPath();path({type:"Sphere"});gx.strokeStyle="rgba(185,211,255,.18)";gx.lineWidth=1;gx.stroke();
+  if(world){gx.beginPath();path(world.land);gx.fillStyle="#1e293b";gx.fill();gx.beginPath();path(world.borders);gx.strokeStyle="rgba(2,6,23,.9)";gx.lineWidth=.6;gx.stroke()}
+  {const at=gx.createRadialGradient(W/2,H/2,R*.95,W/2,H/2,R*1.12);at.addColorStop(0,"rgba(34,197,94,.22)");at.addColorStop(1,"rgba(34,197,94,0)");gx.fillStyle=at;gx.beginPath();gx.arc(W/2,H/2,R*1.12,0,2*Math.PI);gx.moveTo(W/2+R,H/2);gx.arc(W/2,H/2,R,0,2*Math.PI,true);gx.fill("evenodd")}
   const c=[-rot[0],-rot[1]];
-  gx.fillStyle="#34d399";
-  gpts.forEach(p=>{if(d3.geoDistance([p.lon,p.lat],c)>1.52)return;const[x,y]=pr([p.lon,p.lat]);gx.beginPath();gx.arc(x,y,2.6,0,7);gx.fill()});
+  gx.fillStyle="#4ade80";gx.shadowColor="#22C55E";gx.shadowBlur=10;
+  gpts.forEach(p=>{if(d3.geoDistance([p.lon,p.lat],c)>1.52)return;const[x,y]=pr([p.lon,p.lat]);gx.beginPath();gx.arc(x,y,2.4,0,7);gx.fill()});gx.shadowBlur=0;
   pulses=pulses.filter(p=>now-p.t<2400);
   pulses.forEach(p=>{const[la,lo]=GEO[p.cc];if(d3.geoDistance([lo,la],c)>1.52)return;const[x,y]=pr([lo,la]),k=(now-p.t)/2400;
     gx.beginPath();gx.arc(x,y,3+k*22,0,7);gx.strokeStyle=`rgba(52,211,153,${1-k})`;gx.lineWidth=1.5;gx.stroke()});
