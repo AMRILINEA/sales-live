@@ -391,6 +391,7 @@ const SYM={R:"R$",USD:"$",EUR:"€"};
 function series(){
   const by={};
   GAMES.forEach(g=>{const d=pday(g.start);g.daily.forEach(v=>{const k=dkey(d);(by[k]??={})[g.name]=(by[k][g.name]||0)+v*share(g.name);d.setDate(d.getDate()+1)})});
+  Object.entries(window.EARLY||{}).forEach(([k,v])=>GAMES.forEach(g=>{if(v[g.id])(by[k]??={})[g.name]=(by[k][g.name]||0)+v[g.id]*share(g.name)}));
   orders.forEach(o=>{if(o.test)return;const k=dkey(new Date(o.time));if(k<=HEND&&gByName(o.game))return;(by[k]??={})[o.game]=(by[k][o.game]||0)+cutR(o)});
   return by;
 }
