@@ -49,7 +49,6 @@ main{max-width:600px;margin:0 auto;padding:0 16px calc(92px + env(safe-area-inse
 .scr{display:none}.scr.act{display:block}
 </style>
 <header class="top">
-  <div class="av">AL</div>
   <div class="hi"><small id="greet">Good evening, Walid</small><b>Amrani Linea</b></div>
   <button class="ib" id="curBtn" aria-label="Change currency">€</button>
   <button class="ib" id="bell" aria-label="Turn on sale alerts"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
@@ -58,7 +57,7 @@ main{max-width:600px;margin:0 auto;padding:0 16px calc(92px + env(safe-area-inse
 <main>
 <section class="scr act" id="s-home">
 <style>
-.bal{position:relative;overflow:hidden;border-radius:22px;padding:20px 20px 0;color:#fff;background:linear-gradient(150deg,#12335e 0%,var(--navy) 55%,#081a31 100%);box-shadow:0 18px 40px -18px #0c234099;margin-top:4px}
+.bal{position:relative;overflow:hidden;border-radius:24px;padding:22px 22px 0;color:#fff;background:var(--navy);margin-top:6px}
 .bal svg.gl{position:absolute;inset:0;width:100%;height:100%;opacity:.07;pointer-events:none}
 .bal .r1{position:relative;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:#c4d3ea}
 .stack{position:relative;width:44px;height:26px;flex:none}
@@ -67,35 +66,36 @@ main{max-width:600px;margin:0 auto;padding:0 16px calc(92px + env(safe-area-inse
 .live{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12.5px}
 .live i{width:7px;height:7px;border-radius:50%;background:#7b8aa3}
 .live.on i{background:#34d399;box-shadow:0 0 0 3px #34d39933}
-.bal .k{position:relative;margin-top:22px;font-size:13.5px;color:#a9bbd6;font-weight:600}
+.bal .k{position:relative;margin-top:20px;font-size:13.5px;color:#a9bbd6;font-weight:600}
 .bal .amt{position:relative;font-size:clamp(34px,10vw,46px);font-weight:700;letter-spacing:-.025em;line-height:1.1;white-space:nowrap}
 .bal .alt{position:relative;font-size:13.5px;color:#a9bbd6;margin-top:2px}
 .cells{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px -20px 0;border-top:1px solid #ffffff1f}
-.cell{border:0;background:none;color:#fff;text-align:left;padding:13px 0 15px 20px;cursor:pointer}
+.cell{border:0;background:none;color:#fff;text-align:left;padding:14px 0 16px 20px;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start}
 .cell+.cell{border-left:1px solid #ffffff1f}
 .cell span{display:block;font-size:12.5px;color:#a9bbd6;font-weight:600}
 .cell b{display:block;font-size:17px;font-weight:700;margin-top:2px;white-space:nowrap}
 .cell small{font-size:12px;color:#8aa0c2}
-.cell.sel{background:#ffffff12}
+.cell.sel{background:#ffffff10}
+.tbar{display:block;height:3px;border-radius:2px;background:#ffffff22;margin-top:7px;margin-right:16px;overflow:hidden}.tbar i{display:block;height:100%;width:0;background:#34d399;border-radius:2px;transition:width .8s}
 </style>
   <div class="bal">
-    <svg class="gl" viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".6" id="guil"></g></svg>
+    <svg class="gl" viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true"><g id="guil"></g></svg>
     <div class="r1"><div class="stack" id="stack"></div>Earnings account<span class="live" id="live"><i></i><span id="liveT">Offline</span></span></div>
     <div class="k">Total earned</div>
     <div class="amt" id="pA">–</div>
     <div class="alt" id="pAs"></div>
     <div class="cells" id="plates">
-      <button class="cell" data-p="today"><span>Today</span><b id="pT">–</b><small id="pTs"></small></button>
+      <button class="cell" data-p="today"><span>Today</span><b id="pT">–</b><small id="pTs"></small><i class="tbar"><i id="mBar"></i></i></button>
       <button class="cell" data-p="7d"><span>7 days</span><b id="p7">–</b><small id="p7s"></small></button>
       <button class="cell" data-p="30d"><span>This month</span><b id="pM">–</b><small id="pMs"></small></button>
     </div>
   </div>
 
 <style>
-.card{background:var(--card);border-radius:20px;padding:18px;margin-top:14px;box-shadow:0 1px 2px #0c23400a,0 6px 20px -12px #0c23401f}
+.card{background:var(--card);border-radius:22px;padding:20px;margin-top:16px}
 .card[hidden]{display:none}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.hd h2{margin:0;font-size:16px;font-weight:700;white-space:nowrap}
+.hd h2{margin:0;font-size:17px;font-weight:700;white-space:nowrap;letter-spacing:-.01em}
 .goal{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center}
 .ring{position:relative;width:76px;height:76px}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;font-weight:700}
@@ -104,17 +104,13 @@ main{max-width:600px;margin:0 auto;padding:0 16px calc(92px + env(safe-area-inse
 .streak{display:inline-flex;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--pos);background:color-mix(in srgb,var(--pos) 11%,transparent);border-radius:999px;padding:2px 9px}
 .streak[hidden]{display:none}
 </style>
-  <div class="card" id="goalCard" style="padding:14px 18px">
-    <div class="hd"><span class="lbl">Daily target</span><span class="gl2" id="goalTxt"></span></div>
-    <div class="mbar"><i id="mBar" style="width:0"></i></div>
-    <span id="ringArc" hidden></span><span id="ringPct" hidden></span><span id="mTxt" hidden></span><span class="streak" id="streak" hidden></span>
-  </div>
+  <div hidden><span id="goalTxt"></span><span id="ringArc"></span><span id="ringPct"></span><span id="mTxt"></span><span class="streak" id="streak"></span></div>
 
 <style>
 .seg{display:grid;grid-template-columns:repeat(4,1fr);background:var(--soft);border:0;border-radius:11px;padding:3px;gap:2px}
 .seg button{border:0;background:none;color:var(--mut);font-weight:700;font-size:13px;min-height:32px;border-radius:8px;cursor:pointer}
 .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0c23401f}
-.big{font-size:30px;font-weight:700;letter-spacing:-.02em;margin-top:12px;line-height:1.15;white-space:nowrap}
+.big{font-size:32px;font-weight:700;letter-spacing:-.02em;margin-top:12px;line-height:1.15;white-space:nowrap}
 .dl{font-size:13px;font-weight:700;color:var(--pos)}.dl.dn{color:var(--neg)}.dl[hidden]{display:none}
 .bars{position:relative;height:120px;margin-top:18px}
 .bars svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -130,18 +126,18 @@ main{max-width:600px;margin:0 auto;padding:0 16px calc(92px + env(safe-area-inse
 .best b{color:var(--ink);font-weight:700;white-space:nowrap}
 </style>
   <div class="card">
-    <div class="hd"><h2>Earnings</h2><span class="lbl" id="cLab"></span></div>
-    <div class="seg" id="per" style="margin-top:12px"><button data-p="7d">7D</button><button data-p="30d">30D</button><button data-p="12m">12M</button><button data-p="all">All</button></div>
-    <div class="big" id="cBig">–</div>
-    <div><span class="dl" id="cDl"></span> <span class="lbl" id="cSub"></span></div>
+    <div class="hd"><span class="lbl" id="cLab"></span><span id="cDlWrap"></span></div>
+    <div class="big" id="cBig" style="margin-top:4px">–</div>
+    <div class="lbl" style="margin-top:2px"><span class="dl" id="cDl"></span> <span id="cSub"></span></div>
     <div class="bars"><svg id="bsvg" aria-label="Earnings chart"></svg><div class="tip" id="tip"></div></div>
     <div class="ax"><span id="ax0"></span><span id="ax1"></span></div>
+    <div class="seg" id="per" style="margin-top:16px"><button data-p="7d">7D</button><button data-p="30d">30D</button><button data-p="12m">12M</button><button data-p="all">All</button></div>
     <div class="gchips" id="gchips"></div>
     <span id="bestL" hidden></span><span id="bestV" hidden></span>
   </div>
 
 <style>
-.globe{margin-top:14px;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#0f2b4f,#081a31);color:#e8eef8;padding:16px 0 14px}
+.globe{margin-top:16px;border-radius:22px;overflow:hidden;background:var(--navy);color:#e8eef8;padding:16px 0 14px}
 .globe .hd{padding:0 16px}.globe h2{color:#fff}
 .gw{position:relative;height:min(310px,78vw);touch-action:none;cursor:grab;margin-top:2px}
 .gw canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -152,7 +148,7 @@ main{max-width:600px;margin:0 auto;padding:0 16px calc(92px + env(safe-area-inse
 .flag em{font-style:normal;font-size:17px;line-height:1}.flag b{color:#7ee2b8}
 </style>
   <div class="globe">
-    <div class="hd"><h2>Customers by country</h2><span class="lbl" id="gSub" style="color:#a9bbd6;white-space:nowrap">Last 30 days</span></div>
+    <div class="hd"><h2>Buyers</h2><span class="lbl" id="gSub" style="color:#a9bbd6;white-space:nowrap">Last 30 days</span></div>
     <div class="gw" id="gw"><canvas id="gc"></canvas><div class="ge" id="ge">Each sale adds a dot in the buyer's country.</div></div>
     <div class="flags" id="flags" hidden></div>
   </div>
@@ -167,22 +163,22 @@ main{max-width:600px;margin:0 auto;padding:0 16px calc(92px + env(safe-area-inse
 </style>
 
 <style>
-.st{margin-top:22px}
+.st{margin-top:28px}
 .st .hd{padding:0 2px}
 .chips{display:flex;gap:6px;overflow-x:auto;margin:12px -16px 0;padding:0 16px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;border:1px solid var(--ln);background:var(--card);color:var(--mut);border-radius:999px;padding:7px 14px;font-weight:600;font-size:13.5px;cursor:pointer}
+.chips button{flex:none;border:0;background:transparent;color:var(--mut);border-radius:999px;padding:7px 14px;font-weight:600;font-size:13.5px;cursor:pointer}
 .chips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
-.day{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--mut);padding:16px 4px 6px}
-.list{background:var(--card);border-radius:20px;padding:0 16px;box-shadow:0 1px 2px #0c23400a,0 6px 20px -12px #0c23401f}
-.tx{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--ln)}
+.day{display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:var(--dim);padding:18px 6px 8px}
+.list{background:var(--card);border-radius:22px;padding:0 18px}
+.tx{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--ln)}
 .tx:first-child{border-top:0}
-.tx .ic,.tx img{width:40px;height:40px;border-radius:50%;object-fit:cover;display:grid;place-items:center;font-weight:700;color:#fff;font-size:15px}
+.tx .ic,.tx img{width:36px;height:36px;border-radius:50%;object-fit:cover;display:grid;place-items:center;font-weight:700;color:#fff;font-size:15px}
 .tx .ic.sys{background:var(--soft);border:1px solid var(--ln);color:var(--c)}
 .tx .ic.sys svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.tx .t{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .t{font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tx .s{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tx .s i{font-style:normal}
-.tx .a{text-align:right;white-space:nowrap}.tx .a b{display:block;font-weight:700;font-size:15.5px}.tx .a small{font-size:12px;color:var(--dim)}
+.tx .a{text-align:right;white-space:nowrap}.tx .a b{display:block;font-weight:600;font-size:15px}.tx .a small{font-size:12px;color:var(--dim)}
 .tx.new{animation:hl 2s}@keyframes hl{from{background:color-mix(in srgb,var(--pos) 12%,transparent)}to{background:transparent}}
 .more{display:block;width:100%;margin-top:10px;min-height:46px;border-radius:14px;border:1px solid var(--ln);background:var(--card);font-weight:700;color:var(--ink);cursor:pointer}
 .more[hidden]{display:none}
@@ -190,7 +186,7 @@ main{max-width:600px;margin:0 auto;padding:0 16px calc(92px + env(safe-area-inse
 </style>
   <div class="st">
     <div class="hd"><h2>Transactions</h2></div>
-    <div class="chips" id="chips"><button data-k="all" aria-pressed="true">All</button><button data-k="buy" aria-pressed="false">Gamepasses</button><button data-k="product" aria-pressed="false">Dev products</button><button data-k="mile" aria-pressed="false">Milestones</button><button data-k="day" aria-pressed="false">Daily totals</button></div>
+    <div class="chips" id="chips"><button data-k="all" aria-pressed="true">All</button><button data-k="buy" aria-pressed="false">Gamepasses</button><button data-k="product" aria-pressed="false">Dev products</button><button data-k="mile" aria-pressed="false">Milestones</button></div>
     <div id="feed"></div>
     <button class="more" id="more">Show more</button>
   </div>
@@ -307,7 +303,7 @@ const save=()=>{ls.set("cfg2",S);ls.set("orders2",orders.slice(0,8000))};
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 // guilloche lines on the balance card
-$("guil").innerHTML=Array.from({length:14},(_,i)=>{let d="";for(let x=0;x<=400;x+=8){const y=130+Math.sin(x/38+i*.45)*(40+i*4)+Math.cos(x/21+i)*10;d+=(x?"L":"M")+x+","+y.toFixed(1)}return`<path d="${d}"/>`}).join("");
+$("guil").dataset.x=Array.from({length:14},(_,i)=>{let d="";for(let x=0;x<=400;x+=8){const y=130+Math.sin(x/38+i*.45)*(40+i*4)+Math.cos(x/21+i)*10;d+=(x?"L":"M")+x+","+y.toFixed(1)}return`<path d="${d}"/>`}).join("");
 {const h=new Date().getHours();$("greet").textContent=(h<6?"Good night":h<12?"Good morning":h<18?"Good afternoon":"Good evening")+", Walid"}
 
 // ---------- money ----------
@@ -423,17 +419,16 @@ function drawGlobe(now){
   if(gc.width!==Math.round(W*dpr)){gc.width=Math.round(W*dpr);gc.height=Math.round(H*dpr)}
   gx.setTransform(dpr,0,0,dpr,0,0);gx.clearRect(0,0,W,H);if(!window.d3)return;
   const R=Math.min(W,H)/2-12,pr=d3.geoOrthographic().scale(R).translate([W/2,H/2]).rotate(rot).clipAngle(90),path=d3.geoPath(pr,gx);
-  gx.beginPath();path({type:"Sphere"});const sg=gx.createRadialGradient(W/2-R*.35,H/2-R*.45,R*.1,W/2,H/2,R);sg.addColorStop(0,"#1d4778");sg.addColorStop(1,"#0a1d36");gx.fillStyle=sg;gx.fill();
-  gx.beginPath();path(d3.geoGraticule10());gx.strokeStyle="rgba(180,205,240,.08)";gx.lineWidth=.6;gx.stroke();
-  if(world){gx.beginPath();path(world.land);gx.fillStyle="#3b6191";gx.fill();gx.beginPath();path(world.borders);gx.strokeStyle="rgba(10,29,54,.8)";gx.lineWidth=.6;gx.stroke()}
-  gx.beginPath();path({type:"Sphere"});gx.strokeStyle="rgba(185,211,255,.35)";gx.lineWidth=1;gx.stroke();
-  const mx=Math.max(1,...gpts.map(p=>p.n)),c=[-rot[0],-rot[1]];
-  gpts.forEach(p=>{const[la,lo]=GEO[p.cc];if(d3.geoDistance([lo,la],c)>1.52)return;const[x,y]=pr([lo,la]),r=3+Math.sqrt(p.n/mx)*7;
-    gx.beginPath();gx.arc(x,y,r*2.1,0,7);gx.fillStyle="rgba(52,211,153,.18)";gx.fill();
-    gx.beginPath();gx.arc(x,y,r,0,7);gx.fillStyle="#34d399";gx.fill();gx.lineWidth=1.5;gx.strokeStyle="#0a1d36";gx.stroke()});
+  gx.beginPath();path({type:"Sphere"});const sg=gx.createRadialGradient(W/2-R*.35,H/2-R*.45,R*.1,W/2,H/2,R);sg.addColorStop(0,"#163a63");sg.addColorStop(1,"#0e2a4a");gx.fillStyle=sg;gx.fill();
+  
+  if(world){gx.beginPath();path(world.land);gx.fillStyle="#2c5482";gx.fill();gx.beginPath();path(world.borders);gx.strokeStyle="rgba(12,35,64,.7)";gx.lineWidth=.6;gx.stroke()}
+  gx.beginPath();path({type:"Sphere"});gx.strokeStyle="rgba(185,211,255,.18)";gx.lineWidth=1;gx.stroke();
+  const c=[-rot[0],-rot[1]];
+  gx.fillStyle="#34d399";
+  gpts.forEach(p=>{if(d3.geoDistance([p.lon,p.lat],c)>1.52)return;const[x,y]=pr([p.lon,p.lat]);gx.beginPath();gx.arc(x,y,2.6,0,7);gx.fill()});
   pulses=pulses.filter(p=>now-p.t<2400);
   pulses.forEach(p=>{const[la,lo]=GEO[p.cc];if(d3.geoDistance([lo,la],c)>1.52)return;const[x,y]=pr([lo,la]),k=(now-p.t)/2400;
-    gx.beginPath();gx.arc(x,y,5+k*36,0,7);gx.strokeStyle=`rgba(52,211,153,${1-k})`;gx.lineWidth=2;gx.stroke()});
+    gx.beginPath();gx.arc(x,y,3+k*22,0,7);gx.strokeStyle=`rgba(52,211,153,${1-k})`;gx.lineWidth=1.5;gx.stroke()});
 }
 (function loop(now){const dt=Math.min(64,now-last);last=now;if(!drag&&!RM&&!document.hidden)rot=[rot[0]+dt*.005,rot[1]];if($("s-home").classList.contains("act"))drawGlobe(now);requestAnimationFrame(loop)})(performance.now());
 {let sx,sy,sr;const w=$("gw");
@@ -450,7 +445,7 @@ function feedItems(by){
   for(const k of days){cum+=sumDay(by[k]);const e=val(cum,"EUR");while(si<STEPS.length&&e>=STEPS[si]){it.push({k:"mile",t:pday(k).getTime()+20*36e5,title:"Passed €"+STEPS[si].toLocaleString("nl-BE")+" earned",sub:"All games",amt:cum});si++}}
   let bestK=null,bestV=0;for(const k of days){const v=sumDay(by[k]);if(v>bestV){bestV=v;bestK=k}}
   if(bestK)it.push({k:"mile",t:pday(bestK).getTime()+22*36e5,title:"Best day on record",sub:"All games",amt:bestV});
-  const t0=today0();for(let i=1;i<=21;i++){const d=new Date(t0);d.setDate(t0.getDate()-i);const x=by[dkey(d)];const v=sumDay(x);if(!v)continue;
+  const t0=today0();for(let i=1;i<=(0);i++){const d=new Date(t0);d.setDate(t0.getDate()-i);const x=by[dkey(d)];const v=sumDay(x);if(!v)continue;
     const top=Object.entries(x).sort((a,b)=>b[1]-a[1])[0];
     it.push({k:"day",t:d.getTime()+23.9*36e5,title:"Daily total",sub:"Top game: "+(gByName(top[0])?.short||top[0]),amt:v})}
   return it.sort((a,b)=>b.t-a.t);
@@ -488,7 +483,7 @@ function render(){
   const pct=Math.min(1,eur(tod)/goal);$("ringArc").style.strokeDashoffset=201.06*(1-pct);$("ringPct").textContent=Math.round(pct*100)+"%";
   $("goalTxt").innerHTML=pct>=1?`<b class="pos">Reached</b> · ${esc(fmt(tod,"EUR"))}`:`<b>${esc(fmt(tod,"EUR"))}</b> of €${goal}`;
   const dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),mGoal=goal*dim;
-  $("mBar").style.width=Math.max(1.5,pct*100)+"%";$("mTxt").textContent=MON[now.getMonth()]+": "+fmt(mtd,"EUR")+" of €"+mGoal.toLocaleString("nl-BE");
+  $("mBar").style.width=Math.max(2,pct*100)+"%";$("mTxt").textContent=MON[now.getMonth()]+": "+fmt(mtd,"EUR")+" of €"+mGoal.toLocaleString("nl-BE");
   let st=0;for(let i=pct>=1?0:1;i<400;i++){const d=new Date(t0);d.setDate(t0.getDate()-i);if(eur(sumDay(by[dkey(d)]))>=goal)st++;else break}
   $("streak").hidden=st<2;$("streak").textContent=st+" days in a row on target";
   // top customers
@@ -514,9 +509,12 @@ function render(){
   const bp=pts.reduce((a,p)=>p.v>a.v?p:a,pts[0]);$("bestL").textContent=(P==="12m"||P==="all"?"Best month · ":"Best day · ")+bp.l;$("bestV").textContent=fmt(bp.v);
   gf="";
   // globe
-  const gl={};orders.filter(o=>o.time>=r30.getTime()&&o.cc&&GEO[o.cc]).forEach(o=>{(gl[o.cc]??={cc:o.cc,n:0}).n++});
-  gpts=Object.values(gl).sort((a,b)=>b.n-a.n);$("ge").hidden=gpts.length>0;
-  $("gSub").textContent=gpts.length?gpts.length+(gpts.length>1?" countries":" country"):"Last 30 days";
+  const seen={},ctry=new Set();gpts=[];
+  orders.filter(o=>o.time>=r30.getTime()&&o.cc&&GEO[o.cc]).forEach(o=>{const k=o.buyer+"|"+o.cc;if(seen[k])return;seen[k]=1;ctry.add(o.cc);
+    let h=0;for(const c of o.buyer)h=(h*131+c.charCodeAt(0))>>>0;const[la,lo]=GEO[o.cc];
+    gpts.push({cc:o.cc,lat:la+((h%1000)/1000-.5)*3.2,lon:lo+(((h>>10)%1000)/1000-.5)*4.2})});
+  $("ge").hidden=gpts.length>0;
+  $("gSub").textContent=gpts.length?gpts.length+(gpts.length>1?" buyers":" buyer")+" · "+ctry.size+(ctry.size>1?" countries":" country"):"Last 30 days";
   $("flags").innerHTML=gpts.slice(0,15).map(p=>`<span class="flag"><em>${flag(p.cc)}</em>${esc(cname(p.cc))}<b>${p.n}</b></span>`).join("");
   // statement grouped by day
   const ALL=feedItems(by).filter(e=>chip==="all"||e.k===chip),F=ALL.slice(0,shown);let html="",lastD="",grp=[];
