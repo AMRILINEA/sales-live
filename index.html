@@ -92,6 +92,12 @@ main{max-width:600px;margin:0 auto;padding:0 16px calc(92px + env(safe-area-inse
   </div>
 
 <style>
+.missed{display:none;width:100%;margin-top:12px;border:0;border-radius:18px;padding:14px 18px;background:var(--pos);color:#fff;font-weight:700;font-size:15px;text-align:left;cursor:pointer;align-items:center;gap:12px}
+.missed.on{display:flex}.missed span{flex:1}.missed b{font-size:17px;white-space:nowrap}
+.missed svg{width:20px;height:20px;fill:#fff;flex:none}
+</style>
+<button class="missed" id="missed"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4z"/></svg><span id="missedT"></span><b id="missedA"></b></button>
+<style>
 .card{background:var(--card);border-radius:22px;padding:20px;margin-top:16px}
 .card[hidden]{display:none}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -295,8 +301,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const GAMES=window.GAMES||[],GEO=window.GEO||{},HEND=window.HISTORY_END||"2000-01-01";
 const shareDef={};GAMES.forEach(g=>shareDef[g.name]=g.share);
-let S=Object.assign({topic:"",cut:70,devex:0.0038,fx:0.87,cur:"EUR",per:"30d",shares:{},lastId:"",alerts:false,goal:0,sound:"register",vol:.8},ls.get("cfg2",{}));
+let S=Object.assign({topic:"",cut:70,devex:0.0038,fx:0.87,cur:"EUR",per:"30d",shares:{},lastId:"",alerts:false,goal:0,sound:"register",vol:.8,lastSeen:0},ls.get("cfg2",{}));
 S.shares=Object.assign({},shareDef,S.shares);S.alerts=false;
+if(S.pv!==2){S.lastId="";S.pv=2}  // re-read recent sales after parser fix
 let orders=ls.get("orders2",[]);
 let gf="",chip="all",shown=14,es=null,retry=null,audio=null,unseen=0,flashId=null;
 const save=()=>{ls.set("cfg2",S);ls.set("orders2",orders.slice(0,8000))};
@@ -342,7 +349,7 @@ const region=(()=>{try{return new Intl.DisplayNames(["en"],{type:"region"})}catc
 const cname=cc=>{try{return region?region.of(cc):cc}catch{return cc}};
 function parse(m){
   if(m.event!=="message")return null;
-  const x=/^(\S+)(?: (\S{4}))? bought (.+) for R\$ ([\d,]+)$/u.exec(m.message||"");if(!x)return null;
+  const x=/^(\S+?)(?: ?([\u{1F1E6}-\u{1F1FF}]{2}))? bought (.+) for R\$ ([\d,]+)$/u.exec(m.message||"");if(!x)return null;
   const tags=m.tags||[];
   return{id:m.id,time:m.time*1000,game:(m.title||"").replace(/^\S*\s*/,"").trim()||"Unknown game",buyer:x[1],cc:flagToCC(x[2]),item:x[3],price:+x[4].replace(/,/g,""),type:tags.includes("product")?"product":"pass",test:tags.includes("test")};
 }
@@ -359,7 +366,7 @@ function connect(){
   if(!S.topic){status(false,"Not connected");return}
   es=new EventSource("https://ntfy.sh/"+encodeURIComponent(S.topic)+"/sse?since="+encodeURIComponent(S.lastId||"12h"));
   let warm=true;
-  es.onopen=()=>{status(true,"Live");setTimeout(()=>warm=false,2500)};
+  es.onopen=()=>{status(true,"Live");setTimeout(()=>{warm=false;checkMissed()},2500)};
   es.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}
     if(m.event!=="message")return;S.lastId=m.id;add(parse(m),!warm&&Date.now()-m.time*1000<180000);render()};
   es.onerror=()=>{status(false,"Reconnecting");es.close();es=null;retry=setTimeout(connect,4000)};
@@ -572,7 +579,26 @@ $("sounds").addEventListener("click",e=>{const l=e.target.closest(".snd");if(l&&
 $("sndFile").onchange=()=>{const f=$("sndFile").files[0];if(!f)return;if(f.size>1.5e6){alertMsg("That file is too big. Pick one under 1.5 MB.");return}
   const rd=new FileReader();rd.onload=()=>{customURL=rd.result;try{localStorage.setItem("sndCustom",customURL)}catch{alertMsg("Couldn't save that sound on this phone.");return}S.sound="custom";save();renderSounds();chime("custom")};rd.readAsDataURL(f)};
 function alertMsg(t){const el=document.createElement("div");el.className="toast";el.innerHTML=`<span></span><div class="t"><b>Sound not saved</b>${esc(t)}</div><span></span>`;$("toasts").prepend(el);setTimeout(()=>el.remove(),4000)}
+// ---------- missed sales replay ----------
+let missedList=[];
+function checkMissed(){
+  if(!S.lastSeen){S.lastSeen=Date.now();save();return}
+  missedList=orders.filter(o=>o.time>S.lastSeen&&!o.test).sort((a,b)=>a.time-b.time);
+  if(!missedList.length)return;
+  const tot=missedList.reduce((a,o)=>a+cutR(o),0);
+  $("missedT").textContent=missedList.length+(missedList.length>1?" new sales":" new sale")+" while you were away · tap to hear";
+  $("missedA").textContent="+"+fmt(tot);$("missed").classList.add("on");
+}
+$("missed").onclick=()=>{unlockAudio();const list=missedList.slice();missedList=[];$("missed").classList.remove("on");
+  S.lastSeen=Date.now();save();let i=0;const n=Math.min(list.length,40);
+  const step=()=>{if(i>=n)return;const o=list[i++];chime();flashId=o.id;pulse(o);
+    document.querySelectorAll(".toast.rp").forEach(x=>x.remove());const el=document.createElement("div");el.className="toast rp";el.innerHTML=`${icon(o.game)}<div class="t"><b>+${esc(fmt(cutR(o)))}</b>${esc(o.game)} ${flag(o.cc)}</div><span class="a">${i}/${n}</span>`;
+    $("toasts").prepend(el);setTimeout(()=>el.remove(),1600);try{navigator.vibrate&&navigator.vibrate(25)}catch{}
+    setTimeout(step,320)};step()};
+document.addEventListener("visibilitychange",()=>{if(document.hidden){if(!missedList.length){S.lastSeen=Date.now();save()}}else{setTimeout(checkMissed,800)}});
+window.addEventListener("pagehide",()=>{if(!missedList.length){S.lastSeen=Date.now();save()}});
 $("topic").value=S.topic;
+setTimeout(checkMissed,3000);
 render();connect();setInterval(render,60000);
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 }
