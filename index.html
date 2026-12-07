@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f4f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0a0f1a" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Linea">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>Amrani Linea</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+/* VOICE private banking: calm, exact, trustworthy
+   IDEA the studio's earnings as a bank account — balance card, statement, customers
+   PICTURE the deep-navy balance card with fine guilloche lines; everything else quiet white
+   COLOUR paper #f2f4f7, white cards, ink #0e1726, navy #0c2340, money green #0a7d55
+   LAYOUT phone app: greeting header, balance card, target, earnings chart, globe, customers, statement, tab bar */
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f4f7,#0a0f1a);--card:light-dark(#ffffff,#111826);--ink:light-dark(#0e1726,#e8edf5);--mut:light-dark(#5d6b80,#93a0b4);--dim:light-dark(#8a96a8,#64748b);
+--ln:light-dark(#e6e9ef,#1e2837);--soft:light-dark(#f5f7fa,#0d1420);--navy:#0c2340;--navy2:#17406f;
+--pos:light-dark(#0a7d55,#34d399);--neg:light-dark(#b4441c,#fb923c);--acc:light-dark(#0c2340,#b9d3ff);--bar:light-dark(#c3d1e6,#2c4468);
+--t-pass:light-dark(#2557c7,#7aa7ff);--t-prod:light-dark(#b06a00,#f5b35c);--t-mile:light-dark(#6b3fd1,#b89bff);--t-day:light-dark(#4a5a70,#9aa8bb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15.5px/1.5 Manrope,system-ui,-apple-system,sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--navy2);outline-offset:2px}
+.lbl{font-size:13px;font-weight:600;color:var(--mut)}
+.pos{color:var(--pos)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:6;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:calc(10px + env(safe-area-inset-top)) 18px 10px;display:flex;align-items:center;gap:12px}
+.av{width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px;letter-spacing:.02em;flex:none}
+.hi{flex:1;line-height:1.2}.hi small{display:block;font-size:13px;color:var(--mut);font-weight:500}.hi b{font-size:17px;font-weight:700}
+.ib{width:40px;height:40px;border-radius:50%;background:var(--card);border:1px solid var(--ln);display:grid;place-items:center;cursor:pointer;flex:none;font-weight:700;font-size:14px}
+.ib svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ib.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+main{max-width:600px;margin:0 auto;padding:0 16px calc(92px + env(safe-area-inset-bottom))}
+.scr{display:none}.scr.act{display:block}
+</style>
+<header class="top">
+  <div class="av">AL</div>
+  <div class="hi"><small id="greet">Good evening, Walid</small><b>Amrani Linea</b></div>
+  <button class="ib" id="curBtn" aria-label="Change currency">€</button>
+  <button class="ib" id="bell" aria-label="Turn on sale alerts"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></button>
+</header>
+
+<main>
+<section class="scr act" id="s-home">
+<style>
+.bal{position:relative;overflow:hidden;border-radius:22px;padding:20px 20px 0;color:#fff;background:linear-gradient(150deg,#12335e 0%,var(--navy) 55%,#081a31 100%);box-shadow:0 18px 40px -18px #0c234099;margin-top:4px}
+.bal svg.gl{position:absolute;inset:0;width:100%;height:100%;opacity:.07;pointer-events:none}
+.bal .r1{position:relative;display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:600;color:#c4d3ea}
+.stack{position:relative;width:44px;height:26px;flex:none}
+.stack img,.stack span{position:absolute;top:0;width:26px;height:26px;border-radius:50%;object-fit:cover;border:2px solid var(--navy);display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff}
+.stack>:nth-child(2){left:9px}.stack>:nth-child(3){left:18px}
+.live{margin-left:auto;display:flex;align-items:center;gap:6px;font-size:12.5px}
+.live i{width:7px;height:7px;border-radius:50%;background:#7b8aa3}
+.live.on i{background:#34d399;box-shadow:0 0 0 3px #34d39933}
+.bal .k{position:relative;margin-top:22px;font-size:13.5px;color:#a9bbd6;font-weight:600}
+.bal .amt{position:relative;font-size:clamp(34px,10vw,46px);font-weight:700;letter-spacing:-.025em;line-height:1.1;white-space:nowrap}
+.bal .alt{position:relative;font-size:13.5px;color:#a9bbd6;margin-top:2px}
+.cells{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:18px -20px 0;border-top:1px solid #ffffff1f}
+.cell{border:0;background:none;color:#fff;text-align:left;padding:13px 0 15px 20px;cursor:pointer}
+.cell+.cell{border-left:1px solid #ffffff1f}
+.cell span{display:block;font-size:12.5px;color:#a9bbd6;font-weight:600}
+.cell b{display:block;font-size:17px;font-weight:700;margin-top:2px;white-space:nowrap}
+.cell small{font-size:12px;color:#8aa0c2}
+.cell.sel{background:#ffffff12}
+</style>
+  <div class="bal">
+    <svg class="gl" viewBox="0 0 400 260" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width=".6" id="guil"></g></svg>
+    <div class="r1"><div class="stack" id="stack"></div>Earnings account<span class="live" id="live"><i></i><span id="liveT">Offline</span></span></div>
+    <div class="k">Total earned</div>
+    <div class="amt" id="pA">–</div>
+    <div class="alt" id="pAs"></div>
+    <div class="cells" id="plates">
+      <button class="cell" data-p="today"><span>Today</span><b id="pT">–</b><small id="pTs"></small></button>
+      <button class="cell" data-p="7d"><span>7 days</span><b id="p7">–</b><small id="p7s"></small></button>
+      <button class="cell" data-p="30d"><span>This month</span><b id="pM">–</b><small id="pMs"></small></button>
+    </div>
+  </div>
+
+<style>
+.card{background:var(--card);border-radius:20px;padding:18px;margin-top:14px;box-shadow:0 1px 2px #0c23400a,0 6px 20px -12px #0c23401f}
+.card[hidden]{display:none}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hd h2{margin:0;font-size:16px;font-weight:700;white-space:nowrap}
+.goal{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:center}
+.ring{position:relative;width:76px;height:76px}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;font-weight:700}
+.gl2{font-size:14px;color:var(--mut)}.gl2 b{color:var(--ink);font-weight:700}
+.mbar{height:5px;border-radius:3px;background:var(--soft);overflow:hidden;margin-top:10px}.mbar i{display:block;height:100%;background:var(--pos);border-radius:3px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.streak{display:inline-flex;margin-top:8px;font-size:12.5px;font-weight:700;color:var(--pos);background:color-mix(in srgb,var(--pos) 11%,transparent);border-radius:999px;padding:2px 9px}
+.streak[hidden]{display:none}
+</style>
+  <div class="card" id="goalCard" style="padding:14px 18px">
+    <div class="hd"><span class="lbl">Daily target</span><span class="gl2" id="goalTxt"></span></div>
+    <div class="mbar"><i id="mBar" style="width:0"></i></div>
+    <span id="ringArc" hidden></span><span id="ringPct" hidden></span><span id="mTxt" hidden></span><span class="streak" id="streak" hidden></span>
+  </div>
+
+<style>
+.seg{display:grid;grid-template-columns:repeat(4,1fr);background:var(--soft);border:0;border-radius:11px;padding:3px;gap:2px}
+.seg button{border:0;background:none;color:var(--mut);font-weight:700;font-size:13px;min-height:32px;border-radius:8px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px #0c23401f}
+.big{font-size:30px;font-weight:700;letter-spacing:-.02em;margin-top:12px;line-height:1.15;white-space:nowrap}
+.dl{font-size:13px;font-weight:700;color:var(--pos)}.dl.dn{color:var(--neg)}.dl[hidden]{display:none}
+.bars{position:relative;height:120px;margin-top:18px}
+.bars svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.ax{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-top:6px}
+.tip{position:absolute;top:-6px;transform:translate(-50%,-100%);background:var(--ink);color:var(--card);font-size:12.5px;font-weight:600;padding:4px 8px;border-radius:7px;white-space:nowrap;pointer-events:none;opacity:0}
+.gchips{display:flex;gap:6px;margin-top:14px;overflow-x:auto;scrollbar-width:none}.gchips::-webkit-scrollbar{display:none}
+.gchips button{flex:none;display:flex;align-items:center;gap:7px;border:1.5px solid transparent;background:var(--soft);border-radius:999px;padding:3px;font-weight:600;font-size:13px;color:var(--mut);cursor:pointer;min-height:36px}
+.gchips button.all{padding:4px 13px}
+.gchips img,.gchips .mono{width:30px;height:30px;height:26px;border-radius:50%;object-fit:cover;display:grid;place-items:center;color:#fff;font-size:11px}
+.gchips button[aria-pressed=true]{border-color:var(--navy2);background:var(--card)}
+.gchips button.all[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.best{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--ln);margin-top:14px;padding-top:12px;font-size:14px;color:var(--mut)}
+.best b{color:var(--ink);font-weight:700;white-space:nowrap}
+</style>
+  <div class="card">
+    <div class="hd"><h2>Earnings</h2><span class="lbl" id="cLab"></span></div>
+    <div class="seg" id="per" style="margin-top:12px"><button data-p="7d">7D</button><button data-p="30d">30D</button><button data-p="12m">12M</button><button data-p="all">All</button></div>
+    <div class="big" id="cBig">–</div>
+    <div><span class="dl" id="cDl"></span> <span class="lbl" id="cSub"></span></div>
+    <div class="bars"><svg id="bsvg" aria-label="Earnings chart"></svg><div class="tip" id="tip"></div></div>
+    <div class="ax"><span id="ax0"></span><span id="ax1"></span></div>
+    <div class="gchips" id="gchips"></div>
+    <span id="bestL" hidden></span><span id="bestV" hidden></span>
+  </div>
+
+<style>
+.globe{margin-top:14px;border-radius:20px;overflow:hidden;background:linear-gradient(160deg,#0f2b4f,#081a31);color:#e8eef8;padding:16px 0 14px}
+.globe .hd{padding:0 16px}.globe h2{color:#fff}
+.gw{position:relative;height:min(310px,78vw);touch-action:none;cursor:grab;margin-top:2px}
+.gw canvas{position:absolute;inset:0;width:100%;height:100%}
+.ge{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:14px;color:#a9bbd6;pointer-events:none;padding:0 22%}
+.ge[hidden]{display:none}
+.flags[hidden]{display:none}.flags{display:flex;gap:6px;overflow-x:auto;padding:2px 16px 0;scrollbar-width:none}.flags::-webkit-scrollbar{display:none}
+.flag{flex:none;display:flex;gap:7px;align-items:center;background:#ffffff10;border:1px solid #ffffff1c;border-radius:999px;padding:5px 12px 5px 8px;font-size:13px;font-weight:600}
+.flag em{font-style:normal;font-size:17px;line-height:1}.flag b{color:#7ee2b8}
+</style>
+  <div class="globe">
+    <div class="hd"><h2>Customers by country</h2><span class="lbl" id="gSub" style="color:#a9bbd6;white-space:nowrap">Last 30 days</span></div>
+    <div class="gw" id="gw"><canvas id="gc"></canvas><div class="ge" id="ge">Each sale adds a dot in the buyer's country.</div></div>
+    <div class="flags" id="flags" hidden></div>
+  </div>
+
+<style>
+.tb{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--ln)}
+.tb:first-child{border-top:0}
+.rk{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--soft);color:var(--mut);border:1px solid var(--ln)}
+.rk.r1{background:var(--navy);color:#fff;border-color:var(--navy)}
+.tb .n{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.tb .m{font-size:13px;color:var(--mut)}
+.tb .v{text-align:right;white-space:nowrap;font-weight:700}
+</style>
+
+<style>
+.st{margin-top:22px}
+.st .hd{padding:0 2px}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:12px -16px 0;padding:0 16px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--ln);background:var(--card);color:var(--mut);border-radius:999px;padding:7px 14px;font-weight:600;font-size:13.5px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.day{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--mut);padding:16px 4px 6px}
+.list{background:var(--card);border-radius:20px;padding:0 16px;box-shadow:0 1px 2px #0c23400a,0 6px 20px -12px #0c23401f}
+.tx{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 0;border-top:1px solid var(--ln)}
+.tx:first-child{border-top:0}
+.tx .ic,.tx img{width:40px;height:40px;border-radius:50%;object-fit:cover;display:grid;place-items:center;font-weight:700;color:#fff;font-size:15px}
+.tx .ic.sys{background:var(--soft);border:1px solid var(--ln);color:var(--c)}
+.tx .ic.sys svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tx .t{font-weight:700;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .s{font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tx .s i{font-style:normal}
+.tx .a{text-align:right;white-space:nowrap}.tx .a b{display:block;font-weight:700;font-size:15.5px}.tx .a small{font-size:12px;color:var(--dim)}
+.tx.new{animation:hl 2s}@keyframes hl{from{background:color-mix(in srgb,var(--pos) 12%,transparent)}to{background:transparent}}
+.more{display:block;width:100%;margin-top:10px;min-height:46px;border-radius:14px;border:1px solid var(--ln);background:var(--card);font-weight:700;color:var(--ink);cursor:pointer}
+.more[hidden]{display:none}
+.empty{color:var(--mut);text-align:center;padding:24px 10px}
+</style>
+  <div class="st">
+    <div class="hd"><h2>Transactions</h2></div>
+    <div class="chips" id="chips"><button data-k="all" aria-pressed="true">All</button><button data-k="buy" aria-pressed="false">Gamepasses</button><button data-k="product" aria-pressed="false">Dev products</button><button data-k="mile" aria-pressed="false">Milestones</button><button data-k="day" aria-pressed="false">Daily totals</button></div>
+    <div id="feed"></div>
+    <button class="more" id="more">Show more</button>
+  </div>
+</section>
+
+<section class="scr" id="s-games">
+<style>
+.gh{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center}
+.gh img,.gh .mono{width:52px;height:52px;border-radius:14px;object-fit:cover;display:grid;place-items:center;font-size:20px;font-weight:700;color:#fff}
+.gh b{display:block;font-size:16.5px;font-weight:700;line-height:1.25}
+.gh a{font-size:13px;font-weight:700;color:var(--acc);text-decoration:none}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px;border-top:1px solid var(--ln)}
+.trio div{padding:11px 0 2px}.trio div+div{padding-left:12px;border-left:1px solid var(--ln)}
+.trio b{display:block;font-size:16px;font-weight:700;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 36% auto;gap:10px;align-items:center;margin-top:10px;font-size:14px}
+.row span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .t{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.row .t i{display:block;height:100%;border-radius:3px;background:var(--bar)}
+.row b{white-space:nowrap;text-align:right;font-weight:700}
+</style>
+  <div class="card"><div class="hd"><h2>Monthly statement</h2><span class="lbl">Your cut</span></div><div id="months"></div></div>
+  <div id="gamesD"></div>
+  <div class="card" id="tbCard"><div class="hd"><h2>Top customers</h2><span class="lbl">Last 30 days</span></div><div id="tops" style="margin-top:4px"></div></div>
+
+</section>
+
+<section class="scr" id="s-set">
+<style>
+.f{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.f label{font-size:13.5px;font-weight:600;color:var(--mut)}
+.f input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--ln);background:var(--soft);font-size:16px;font-weight:600}
+.btn{display:block;width:100%;min-height:48px;margin-top:10px;border-radius:13px;border:1px solid var(--ln);background:var(--card);font-weight:700;cursor:pointer}
+.btn.pri{background:var(--navy);color:#fff;border-color:var(--navy)}
+.btn.dan{color:var(--neg)}
+.hint{font-size:13.5px;color:var(--mut);margin:8px 0 0;line-height:1.5}
+.sh{display:grid;grid-template-columns:36px minmax(0,1fr) 84px;gap:12px;align-items:center;margin-top:10px;font-weight:600;font-size:14px}
+.sh img,.sh .mono{width:36px;height:36px;border-radius:50%;object-fit:cover;display:grid;place-items:center;color:#fff}
+.sh input{padding:9px 10px;border-radius:10px;border:1px solid var(--ln);background:var(--soft);font-size:16px;text-align:right;font-weight:700}
+</style>
+  <div class="card">
+    <div class="hd"><h2>Live sales</h2></div>
+    <div class="f"><label for="topic">Secret sales topic</label><input id="topic" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="amrilinea-sales-…"></div>
+    <p class="hint">Use the same topic as in the PurchaseNotifier script. It's saved only on this phone.</p>
+    <button class="btn pri" id="save">Save and connect</button>
+    <button class="btn" id="test">Send a test sale</button>
+  </div>
+  <div class="card">
+    <div class="hd"><h2>Money</h2></div>
+    <div class="f"><label for="goal">Daily target in €</label><input id="goal" type="number" inputmode="decimal" step="1"></div>
+    <div class="f"><label for="cut">Creator cut of each live sale (%)</label><input id="cut" type="number" inputmode="decimal"></div>
+    <div class="f"><label for="devex">DevEx $ per Robux</label><input id="devex" type="number" inputmode="decimal" step="0.0001"></div>
+    <div class="f"><label for="fx">€ per $1</label><input id="fx" type="number" inputmode="decimal" step="0.01"></div>
+    <p class="hint">DevEx pays $38 per 10,000 R$. €/$ was about 0.87 in Dec 2026, so update it when the rate moves. History up to 3 Dec comes from your Creator Hub exports, and live sales are added after that.</p>
+  </div>
+<style>
+.snd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--ln);cursor:pointer}
+.snd:first-of-type{border-top:0}
+.snd input{position:absolute;opacity:0;pointer-events:none}
+.snd .nm{display:flex;align-items:center;gap:12px;font-weight:600}
+.snd .rd{width:20px;height:20px;border-radius:50%;border:2px solid var(--ln);flex:none;display:grid;place-items:center}
+.snd input:checked+.nm .rd{border-color:var(--navy2)}.snd input:checked+.nm .rd::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--navy2)}
+.snd input:focus-visible+.nm .rd{outline:2px solid var(--navy2);outline-offset:2px}
+.snd small{display:block;font-size:12.5px;color:var(--mut);font-weight:500}
+.play{width:38px;height:38px;border-radius:50%;border:0;background:var(--soft);display:grid;place-items:center;cursor:pointer}
+.play svg{width:14px;height:14px;fill:currentColor}
+.vol{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:13.5px;color:var(--mut);font-weight:600}
+.vol input{flex:1;accent-color:var(--navy2)}
+</style>
+  <div class="card">
+    <div class="hd"><h2>Sale sound</h2></div>
+    <div id="sounds" style="margin-top:6px"></div>
+    <input type="file" id="sndFile" accept="audio/*" hidden>
+    <div class="vol"><label for="vol">Volume</label><input type="range" id="vol" min="0" max="1" step="0.05"></div>
+    <p class="hint">Plays when a sale comes in while the app is open. When the app is closed, your phone uses the ntfy app's notification sound, which you can change in its settings.</p>
+  </div>
+  <div class="card"><div class="hd"><h2>Your share per game</h2></div><div id="shares"></div></div>
+  <div class="card"><div class="hd"><h2>Data</h2></div><button class="btn" id="copy">Copy all sales (CSV)</button><button class="btn dan" id="clear">Clear live sales on this phone</button></div>
+</section>
+</main>
+
+<style>
+nav{position:fixed;bottom:0;left:0;right:0;z-index:6;background:color-mix(in srgb,var(--card) 94%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--ln);display:grid;grid-template-columns:repeat(3,1fr);padding-bottom:env(safe-area-inset-bottom)}
+nav button{border:0;background:none;min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11.5px;font-weight:600;color:var(--dim);cursor:pointer}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=true]{color:var(--acc)}
+.toasts{position:fixed;left:12px;right:12px;top:calc(64px + env(safe-area-inset-top));z-index:9;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{width:100%;max-width:440px;display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:11px 14px;box-shadow:0 16px 40px -10px #0c234055;animation:drop .35s cubic-bezier(.2,.9,.3,1)}
+.toast img,.toast .mono{width:40px;height:40px;border-radius:50%;object-fit:cover;display:grid;place-items:center;color:#fff;font-weight:700}
+.toast .t{font-size:13.5px;color:var(--mut);line-height:1.35;overflow:hidden}.toast .t b{display:block;color:var(--ink);font-size:14.5px}
+.toast .a{font-size:16.5px;font-weight:800;white-space:nowrap;color:var(--pos)}
+@keyframes drop{from{transform:translateY(-14px);opacity:0}}
+</style>
+<nav id="nav">
+  <button data-s="home" aria-current="true"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 4l9 6.5M5 9.5V20h14V9.5M9.5 20v-5h5v5"/></svg>Account</button>
+  <button data-s="games" aria-current="false"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Games</button>
+  <button data-s="set" aria-current="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Settings</button>
+</nav>
+<div class="toasts" id="toasts"></div>
+
+<script src="data.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const GAMES=window.GAMES||[],GEO=window.GEO||{},HEND=window.HISTORY_END||"2000-01-01";
+const shareDef={};GAMES.forEach(g=>shareDef[g.name]=g.share);
+let S=Object.assign({topic:"",cut:70,devex:0.0038,fx:0.87,cur:"EUR",per:"30d",shares:{},lastId:"",alerts:false,goal:0,sound:"register",vol:.8},ls.get("cfg2",{}));
+S.shares=Object.assign({},shareDef,S.shares);S.alerts=false;
+let orders=ls.get("orders2",[]);
+let gf="",chip="all",shown=14,es=null,retry=null,audio=null,unseen=0,flashId=null;
+const save=()=>{ls.set("cfg2",S);ls.set("orders2",orders.slice(0,8000))};
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// guilloche lines on the balance card
+$("guil").innerHTML=Array.from({length:14},(_,i)=>{let d="";for(let x=0;x<=400;x+=8){const y=130+Math.sin(x/38+i*.45)*(40+i*4)+Math.cos(x/21+i)*10;d+=(x?"L":"M")+x+","+y.toFixed(1)}return`<path d="${d}"/>`}).join("");
+{const h=new Date().getHours();$("greet").textContent=(h<6?"Good night":h<12?"Good morning":h<18?"Good afternoon":"Good evening")+", Walid"}
+
+// ---------- money ----------
+const dkey=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const pday=s=>{const[y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const gByName=n=>GAMES.find(g=>g.name.toLowerCase()===String(n).toLowerCase());
+const share=n=>(S.shares[n]??100)/100;
+const cutR=o=>o.price*(S.cut/100)*share(o.game);
+const val=(r,cur)=>cur==="R"?r:cur==="USD"?r*S.devex:r*S.devex*S.fx;
+function fmt(r,cur=S.cur){const v=val(r,cur);if(cur==="R")return"R$ "+Math.round(v).toLocaleString("en-US");
+  return(cur==="USD"?"$":"€")+v.toLocaleString(cur==="USD"?"en-US":"nl-BE",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function short(r,cur=S.cur){const v=val(r,cur),a=Math.abs(v),p=cur==="R"?"R$ ":cur==="USD"?"$":"€";
+  if(a<1e4)return a>=100?p+Math.round(v).toLocaleString(cur==="EUR"?"nl-BE":"en-US"):fmt(r,cur);return p+(a>=1e6?(v/1e6).toFixed(2)+"M":(v/1e3).toFixed(a>=1e5?0:1)+"K")}
+const SYM={R:"R$",USD:"$",EUR:"€"};
+
+function series(){
+  const by={};
+  GAMES.forEach(g=>{const d=pday(g.start);g.daily.forEach(v=>{const k=dkey(d);(by[k]??={})[g.name]=(by[k][g.name]||0)+v*share(g.name);d.setDate(d.getDate()+1)})});
+  orders.forEach(o=>{if(o.test)return;const k=dkey(new Date(o.time));if(k<=HEND&&gByName(o.game))return;(by[k]??={})[o.game]=(by[k][o.game]||0)+cutR(o)});
+  return by;
+}
+const sumDay=x=>!x?0:gf?(x[gf]||0):Object.values(x).reduce((a,b)=>a+b,0);
+const total=(by,a,b)=>{let s=0;for(const d=new Date(a);d<=b;d.setDate(d.getDate()+1))s+=sumDay(by[dkey(d)]);return s};
+const today0=()=>{const t=new Date();t.setHours(0,0,0,0);return t};
+const firstDay=()=>pday(GAMES.reduce((a,g)=>g.start<a?g.start:a,"2999"));
+
+// ---------- icons ----------
+function mono(name,cls){const g=gByName(name),col=g?g.color:`hsl(${[...name].reduce((a,c)=>a*31+c.charCodeAt(0),7)%360} 45% 42%)`;return`<span class="mono ic ${cls||""}" style="background:${col}">${esc((name.trim()[0]||"?").toUpperCase())}</span>`}
+function icon(name,cls){const g=gByName(name);if(!g)return mono(name,cls);return`<img class="${cls||""}" src="${esc(g.icon)}" alt="" loading="lazy" data-f="${esc(mono(name,cls))}" onerror="this.outerHTML=this.dataset.f">`}
+$("stack").innerHTML=GAMES.slice(0,3).map(g=>icon(g.name)).join("");
+
+// ---------- parse ntfy ----------
+const flagToCC=f=>{const cp=[...(f||"")].map(c=>c.codePointAt(0)-0x1F1E6);return cp.length===2&&cp.every(n=>n>=0&&n<26)?String.fromCharCode(65+cp[0],65+cp[1]):""};
+const flag=cc=>cc?String.fromCodePoint(...[...cc].map(c=>0x1F1E6+c.charCodeAt(0)-65)):"";
+const region=(()=>{try{return new Intl.DisplayNames(["en"],{type:"region"})}catch{return null}})();
+const cname=cc=>{try{return region?region.of(cc):cc}catch{return cc}};
+function parse(m){
+  if(m.event!=="message")return null;
+  const x=/^(\S+)(?: (\S{4}))? bought (.+) for R\$ ([\d,]+)$/u.exec(m.message||"");if(!x)return null;
+  const tags=m.tags||[];
+  return{id:m.id,time:m.time*1000,game:(m.title||"").replace(/^\S*\s*/,"").trim()||"Unknown game",buyer:x[1],cc:flagToCC(x[2]),item:x[3],price:+x[4].replace(/,/g,""),type:tags.includes("product")?"product":"pass",test:tags.includes("test")};
+}
+function add(o,live){
+  if(!o||orders.some(p=>p.id===o.id))return;
+  orders.unshift(o);orders.sort((a,b)=>b.time-a.time);
+  if(!(o.game in S.shares))S.shares[o.game]=100;
+  save();if(live){flashId=o.id;ring(o);pulse(o)}
+}
+
+// ---------- live ----------
+function connect(){
+  if(es){es.close();es=null}clearTimeout(retry);
+  if(!S.topic){status(false,"Not connected");return}
+  es=new EventSource("https://ntfy.sh/"+encodeURIComponent(S.topic)+"/sse?since="+encodeURIComponent(S.lastId||"12h"));
+  let warm=true;
+  es.onopen=()=>{status(true,"Live");setTimeout(()=>warm=false,2500)};
+  es.onmessage=e=>{let m;try{m=JSON.parse(e.data)}catch{return}
+    if(m.event!=="message")return;S.lastId=m.id;add(parse(m),!warm&&Date.now()-m.time*1000<180000);render()};
+  es.onerror=()=>{status(false,"Reconnecting");es.close();es=null;retry=setTimeout(connect,4000)};
+}
+function status(on,t){$("live").classList.toggle("on",on);$("liveT").textContent=t}
+
+// ---------- sounds ----------
+const SOUNDS=[["register","Cash register","Ka-ching"],["coin","Coin","Quick arcade coin"],["chime","Chime","Soft two-note bank chime"],["bell","Bell","Single clear bell"],["pop","Pop","Short and subtle"],["custom","Your own sound","Upload an MP3 or WAV"],["off","No sound","Vibrate only"]];
+let customURL=null;try{customURL=localStorage.getItem("sndCustom")}catch{}
+function tone(t,f,dur,{type="sine",vol=.25,slide=0,attack=.008}={}){const g=audio.createGain(),o=audio.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);
+  const v=vol*S.vol;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,v),t+attack);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+dur+.05)}
+function noise(t,dur,vol=.15){const b=audio.createBuffer(1,audio.sampleRate*dur,audio.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);
+  const src=audio.createBufferSource(),g=audio.createGain(),f=audio.createBiquadFilter();f.type="bandpass";f.frequency.value=2500;src.buffer=b;g.gain.value=vol*S.vol;src.connect(f).connect(g).connect(audio.destination);src.start(t)}
+function chime(name=S.sound){
+  if(name==="off")return;
+  if(name==="custom"){if(customURL){try{const a=new Audio(customURL);a.volume=S.vol;a.play().catch(()=>{})}catch{}}return}
+  if(!audio)return;try{audio.resume();const t=audio.currentTime+.02;
+  if(name==="register"){noise(t,.12,.25);tone(t+.1,2093,.5,{type:"triangle",vol:.22});tone(t+.1,2637,.6,{type:"triangle",vol:.18});tone(t+.18,3136,.7,{type:"sine",vol:.14});}
+  else if(name==="coin"){tone(t,988,.09,{type:"square",vol:.12});tone(t+.08,1319,.45,{type:"square",vol:.12});}
+  else if(name==="chime"){tone(t,880,.7,{vol:.2,attack:.015});tone(t+.11,1318.5,.75,{vol:.2,attack:.015});}
+  else if(name==="bell"){tone(t,1568,1.4,{vol:.22,attack:.004});tone(t,3136,.8,{vol:.06,attack:.004});tone(t,4704,.4,{vol:.03,attack:.004});}
+  else if(name==="pop"){tone(t,720,.14,{vol:.3,slide:240,attack:.004});}
+  }catch{}}
+function renderSounds(){$("sounds").innerHTML=SOUNDS.map(([k,n,d])=>`<label class="snd"><input type="radio" name="snd" value="${k}"${S.sound===k?" checked":""}><span class="nm"><span class="rd"></span><span>${n}<small>${k==="custom"&&customURL?"Uploaded ✓ · tap to replace":d}</small></span></span>${k==="off"?"":`<button class="play" data-k="${k}" aria-label="Play ${n}"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg></button>`}</label>`).join("")}
+function ring(o){
+  unseen++;document.title="("+unseen+") Amrani Linea";
+  const el=document.createElement("div");el.className="toast";
+  el.innerHTML=`${icon(o.game)}<div class="t"><b>Payment received</b>${esc(o.buyer)} ${flag(o.cc)} · ${esc(o.item)}</div><span class="a">+${esc(fmt(cutR(o)))}</span>`;
+  $("toasts").prepend(el);setTimeout(()=>el.remove(),6000);
+  try{navigator.vibrate&&navigator.vibrate([30,40,30])}catch{}
+  chime();
+  if(document.hidden&&S.alerts&&"Notification"in window&&Notification.permission==="granted"&&navigator.serviceWorker)
+    navigator.serviceWorker.ready.then(r=>r.showNotification("Payment received · +"+fmt(cutR(o)),{body:o.item+" · "+o.buyer+" "+flag(o.cc)+" · "+o.game,icon:"icon-192.png",tag:o.id})).catch(()=>{});
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){unseen=0;document.title="Amrani Linea"}});
+
+// ---------- chart ----------
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+let pts=[];
+function drawBars(){
+  const svg=$("bsvg"),W=svg.clientWidth,H=svg.clientHeight;if(!W||!pts.length)return;
+  const n=pts.length,mx=Math.max(1,...pts.map(p=>p.v)),gap=n>20?2:n>10?4:8,bw=(W-gap*(n-1))/n;
+  const grid=[.25,.5,.75,1].map(f=>`<line x1="0" x2="${W}" y1="${(H-(H-6)*f).toFixed(1)}" y2="${(H-(H-6)*f).toFixed(1)}" stroke="var(--ln)" stroke-dasharray="2 4"/>`).join("");
+  svg.innerHTML=pts.map((p,i)=>{const h=Math.max(2,(p.v/mx)*(H-6)),x=i*(bw+gap);return`<rect x="${x}" y="${H-h}" width="${bw}" height="${h}" rx="${Math.min(4,bw/3)}" fill="${i===n-1?"var(--navy2)":"var(--bar)"}"/><rect class="hit" data-i="${i}" x="${x-gap/2}" y="0" width="${bw+gap}" height="${H}" fill="transparent"/>`}).join("")+`<line x1="0" x2="${W}" y1="${H-.5}" y2="${H-.5}" stroke="var(--ln)"/>`;
+}
+new ResizeObserver(drawBars).observe($("bsvg"));
+$("bsvg").addEventListener("pointermove",e=>{const r=e.target.closest(".hit");if(!r)return;const p=pts[+r.dataset.i],tip=$("tip"),W=$("bsvg").clientWidth;
+  tip.textContent=p.l+" · "+fmt(p.v);tip.style.left=Math.min(W-70,Math.max(70,+r.getAttribute("x")+ +r.getAttribute("width")/2))+"px";tip.style.opacity=1});
+$("bsvg").addEventListener("pointerleave",()=>$("tip").style.opacity=0);
+
+// ---------- globe ----------
+let world=null,rot=[-10,-28],drag=false,last=performance.now(),pulses=[],gpts=[];
+const gc=$("gc"),gx=gc.getContext("2d");
+function pulse(o){if(o.cc&&GEO[o.cc]){pulses.push({cc:o.cc,t:performance.now()});const[la,lo]=GEO[o.cc];rot=[-lo,-la*.6]}}
+function drawGlobe(now){
+  const W=gc.clientWidth,H=gc.clientHeight,dpr=Math.min(2,devicePixelRatio||1);if(!W)return;
+  if(gc.width!==Math.round(W*dpr)){gc.width=Math.round(W*dpr);gc.height=Math.round(H*dpr)}
+  gx.setTransform(dpr,0,0,dpr,0,0);gx.clearRect(0,0,W,H);if(!window.d3)return;
+  const R=Math.min(W,H)/2-12,pr=d3.geoOrthographic().scale(R).translate([W/2,H/2]).rotate(rot).clipAngle(90),path=d3.geoPath(pr,gx);
+  gx.beginPath();path({type:"Sphere"});const sg=gx.createRadialGradient(W/2-R*.35,H/2-R*.45,R*.1,W/2,H/2,R);sg.addColorStop(0,"#1d4778");sg.addColorStop(1,"#0a1d36");gx.fillStyle=sg;gx.fill();
+  gx.beginPath();path(d3.geoGraticule10());gx.strokeStyle="rgba(180,205,240,.08)";gx.lineWidth=.6;gx.stroke();
+  if(world){gx.beginPath();path(world.land);gx.fillStyle="#3b6191";gx.fill();gx.beginPath();path(world.borders);gx.strokeStyle="rgba(10,29,54,.8)";gx.lineWidth=.6;gx.stroke()}
+  gx.beginPath();path({type:"Sphere"});gx.strokeStyle="rgba(185,211,255,.35)";gx.lineWidth=1;gx.stroke();
+  const mx=Math.max(1,...gpts.map(p=>p.n)),c=[-rot[0],-rot[1]];
+  gpts.forEach(p=>{const[la,lo]=GEO[p.cc];if(d3.geoDistance([lo,la],c)>1.52)return;const[x,y]=pr([lo,la]),r=3+Math.sqrt(p.n/mx)*7;
+    gx.beginPath();gx.arc(x,y,r*2.1,0,7);gx.fillStyle="rgba(52,211,153,.18)";gx.fill();
+    gx.beginPath();gx.arc(x,y,r,0,7);gx.fillStyle="#34d399";gx.fill();gx.lineWidth=1.5;gx.strokeStyle="#0a1d36";gx.stroke()});
+  pulses=pulses.filter(p=>now-p.t<2400);
+  pulses.forEach(p=>{const[la,lo]=GEO[p.cc];if(d3.geoDistance([lo,la],c)>1.52)return;const[x,y]=pr([lo,la]),k=(now-p.t)/2400;
+    gx.beginPath();gx.arc(x,y,5+k*36,0,7);gx.strokeStyle=`rgba(52,211,153,${1-k})`;gx.lineWidth=2;gx.stroke()});
+}
+(function loop(now){const dt=Math.min(64,now-last);last=now;if(!drag&&!RM&&!document.hidden)rot=[rot[0]+dt*.005,rot[1]];if($("s-home").classList.contains("act"))drawGlobe(now);requestAnimationFrame(loop)})(performance.now());
+{let sx,sy,sr;const w=$("gw");
+ w.addEventListener("pointerdown",e=>{drag=true;sx=e.clientX;sy=e.clientY;sr=rot.slice();w.setPointerCapture(e.pointerId)});
+ w.addEventListener("pointermove",e=>{if(drag)rot=[sr[0]+(e.clientX-sx)*.4,Math.max(-70,Math.min(70,sr[1]-(e.clientY-sy)*.4))]});
+ ["pointerup","pointercancel"].forEach(t=>w.addEventListener(t,()=>drag=false))}
+fetch("https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json").then(r=>r.json()).then(t=>{if(window.topojson)world={land:topojson.feature(t,t.objects.land),borders:topojson.mesh(t,t.objects.countries,(a,b)=>a!==b)}}).catch(()=>{});
+
+// ---------- statement (sales + milestones + daily totals) ----------
+const STEPS=[50,100,250,500,1000,2500,5000,10000,25000,50000,75000,100000,250000,500000,1000000];
+function feedItems(by){
+  const it=orders.map(o=>({k:o.type==="product"?"product":"buy",t:o.time,o}));
+  const days=Object.keys(by).sort();let cum=0,si=0;
+  for(const k of days){cum+=sumDay(by[k]);const e=val(cum,"EUR");while(si<STEPS.length&&e>=STEPS[si]){it.push({k:"mile",t:pday(k).getTime()+20*36e5,title:"Passed €"+STEPS[si].toLocaleString("nl-BE")+" earned",sub:"All games",amt:cum});si++}}
+  let bestK=null,bestV=0;for(const k of days){const v=sumDay(by[k]);if(v>bestV){bestV=v;bestK=k}}
+  if(bestK)it.push({k:"mile",t:pday(bestK).getTime()+22*36e5,title:"Best day on record",sub:"All games",amt:bestV});
+  const t0=today0();for(let i=1;i<=21;i++){const d=new Date(t0);d.setDate(t0.getDate()-i);const x=by[dkey(d)];const v=sumDay(x);if(!v)continue;
+    const top=Object.entries(x).sort((a,b)=>b[1]-a[1])[0];
+    it.push({k:"day",t:d.getTime()+23.9*36e5,title:"Daily total",sub:"Top game: "+(gByName(top[0])?.short||top[0]),amt:v})}
+  return it.sort((a,b)=>b.t-a.t);
+}
+const hm=t=>new Date(t).toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
+const COL={buy:"var(--t-pass)",product:"var(--t-prod)",mile:"var(--t-mile)",day:"var(--t-day)"};
+const SYSI={mile:`<svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg>`,day:`<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>`};
+function txHTML(e){
+  if(e.o){const o=e.o;return`<div class="tx${o.id===flashId?" new":""}" style="--c:${COL[e.k]}">${icon(o.game)}<div><div class="t">${esc(o.item)}</div><div class="s"><i>${e.k==="buy"?"Gamepass":"Dev product"}</i> · ${esc(o.buyer)} ${flag(o.cc)}${o.test?" · test":""}</div></div><div class="a"><b class="pos">+${esc(fmt(cutR(o)))}</b><small>R$ ${o.price.toLocaleString("en-US")} · ${hm(o.time)}</small></div></div>`}
+  return`<div class="tx" style="--c:${COL[e.k]}"><span class="ic sys">${SYSI[e.k]}</span><div><div class="t">${esc(e.title)}</div><div class="s"><i>${e.k==="mile"?"Milestone":"Summary"}</i> · ${esc(e.sub)}</div></div><div class="a"><b>${esc(short(e.amt))}</b><small>${e.k==="mile"?"total":"your cut"}</small></div></div>`;
+}
+function dayLabel(t){const d=new Date(t);d.setHours(0,0,0,0);const diff=Math.round((today0()-d)/864e5);return diff===0?"Today":diff===1?"Yesterday":d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"})}
+
+// ---------- count-up ----------
+function setNum(id,r,f){const el=$(id),from=+(el.dataset.r||0);el.dataset.r=r;cancelAnimationFrame(el._raf);
+  if(RM||from===r){el.textContent=f(r);return}
+  const t0=performance.now(),d=700;const step=now=>{const k=Math.min(1,(now-t0)/d),e=1-Math.pow(1-k,3);el.textContent=f(from+(r-from)*e);if(k<1)el._raf=requestAnimationFrame(step)};el._raf=requestAnimationFrame(step)}
+
+// ---------- render ----------
+function render(){
+  const keepGF=gf;gf="";
+  const by=series(),t0=today0(),now=new Date();
+  const tod=sumDay(by[dkey(t0)]),d7s=new Date(t0);d7s.setDate(t0.getDate()-6);const w7=total(by,d7s,t0);
+  const ms0=new Date(now.getFullYear(),now.getMonth(),1),mtd=total(by,ms0,t0);
+  let all=0;for(const k in by)all+=sumDay(by[k]);
+  const live=orders.filter(o=>!o.test),cnt=since=>live.filter(o=>o.time>=since).length;
+  setNum("pA",all,v=>fmt(v));$("pAs").textContent=(S.cur==="R"?"≈ "+fmt(all,"EUR")+" after DevEx":"≈ "+fmt(all,"R"))+" · since "+MON[firstDay().getMonth()]+" "+firstDay().getFullYear();
+  setNum("pT",tod,v=>short(v));$("pTs").textContent=cnt(t0.getTime())+" sales";
+  setNum("p7",w7,v=>short(v));$("p7s").textContent=cnt(d7s.getTime())+" sales";
+  setNum("pM",mtd,v=>short(v));$("pMs").textContent=MON[now.getMonth()]+" so far";
+  $("plates").querySelectorAll(".cell").forEach(p=>p.classList.toggle("sel",p.dataset.p===S.per));
+  // target
+  const eur=r=>val(r,"EUR");let goal=+S.goal;
+  if(!goal){let s30=0;for(let i=1;i<=30;i++){const d=new Date(t0);d.setDate(t0.getDate()-i);s30+=sumDay(by[dkey(d)])}goal=Math.max(5,Math.ceil(eur(s30/30)/5)*5)}
+  const pct=Math.min(1,eur(tod)/goal);$("ringArc").style.strokeDashoffset=201.06*(1-pct);$("ringPct").textContent=Math.round(pct*100)+"%";
+  $("goalTxt").innerHTML=pct>=1?`<b class="pos">Reached</b> · ${esc(fmt(tod,"EUR"))}`:`<b>${esc(fmt(tod,"EUR"))}</b> of €${goal}`;
+  const dim=new Date(now.getFullYear(),now.getMonth()+1,0).getDate(),mGoal=goal*dim;
+  $("mBar").style.width=Math.max(1.5,pct*100)+"%";$("mTxt").textContent=MON[now.getMonth()]+": "+fmt(mtd,"EUR")+" of €"+mGoal.toLocaleString("nl-BE");
+  let st=0;for(let i=pct>=1?0:1;i<400;i++){const d=new Date(t0);d.setDate(t0.getDate()-i);if(eur(sumDay(by[dkey(d)]))>=goal)st++;else break}
+  $("streak").hidden=st<2;$("streak").textContent=st+" days in a row on target";
+  // top customers
+  const r30=new Date(t0);r30.setDate(t0.getDate()-29);const B={};live.filter(o=>o.time>=r30.getTime()).forEach(o=>{const b=(B[o.buyer]??={n:o.buyer,cc:o.cc,c:0,r:0,p:0});b.c++;b.r+=cutR(o);b.p+=o.price});
+  const tops=Object.values(B).sort((a,b)=>b.r-a.r).slice(0,5);$("tbCard").hidden=!tops.length;
+  $("tops").innerHTML=tops.map((b,i)=>`<div class="tb"><span class="rk r${i+1}">${i+1}</span><div><div class="n">${esc(b.n)} ${flag(b.cc)}</div><div class="m">${b.c} ${b.c>1?"purchases":"purchase"} · R$ ${b.p.toLocaleString("en-US")}</div></div><span class="v">${esc(fmt(b.r))}</span></div>`).join("");
+  // earnings chart (game filter)
+  gf=keepGF;
+  $("gchips").innerHTML=`<button class="all" data-g="" aria-pressed="${!gf}">All games</button>`+GAMES.map(g=>`<button data-g="${esc(g.name)}" aria-pressed="${gf===g.name}">${icon(g.name)}</button>`).join("");
+  const P=S.per;let start,label;
+  if(P==="today"||P==="7d"){start=new Date(d7s);label="Last 7 days"}else if(P==="30d"){start=new Date(t0);start.setDate(t0.getDate()-29);label="Last 30 days"}
+  else if(P==="12m"){start=new Date(t0.getFullYear()-1,t0.getMonth()+1,1);label="Last 12 months"}else{start=firstDay();label="All time"}
+  $("per").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.p===(P==="today"?"7d":P)));
+  const cur=total(by,start,t0);$("cLab").textContent=gf?(gByName(gf)?.short||gf):label;setNum("cBig",cur,v=>fmt(v));
+  const len=Math.round((t0-start)/864e5)+1;
+  if(P!=="all"){const pe=new Date(start);pe.setDate(pe.getDate()-1);const ps=new Date(start);ps.setDate(ps.getDate()-len);const pv=total(by,ps,pe);
+    if(pv>0){const d=(cur-pv)/pv*100;$("cDl").hidden=false;$("cDl").textContent=(d>=0?"+":"−")+Math.abs(d).toFixed(1)+"%";$("cDl").classList.toggle("dn",d<0);$("cSub").textContent="vs previous period"}else{$("cDl").hidden=true;$("cSub").textContent=""}}
+  else{$("cDl").hidden=true;$("cSub").textContent=S.cur==="EUR"?fmt(cur,"R")+" after your share":fmt(cur,"EUR")+" after DevEx"}
+  if(P==="12m"||P==="all"){const m={};for(const d=new Date(start);d<=t0;d.setDate(d.getDate()+1)){const k=d.getFullYear()*12+d.getMonth();m[k]=(m[k]||0)+sumDay(by[dkey(d)])}
+    pts=Object.entries(m).map(([k,v])=>({v,l:MON[k%12]+" "+Math.floor(k/12)}))}
+  else{pts=[];for(const d=new Date(start);d<=t0;d.setDate(d.getDate()+1))pts.push({v:sumDay(by[dkey(d)]),l:len<=7?d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric"}):d.getDate()+" "+MON[d.getMonth()]})}
+  $("ax0").textContent=pts[0].l;$("ax1").textContent=P==="12m"||P==="all"?pts[pts.length-1].l:"Today";drawBars();
+  const bp=pts.reduce((a,p)=>p.v>a.v?p:a,pts[0]);$("bestL").textContent=(P==="12m"||P==="all"?"Best month · ":"Best day · ")+bp.l;$("bestV").textContent=fmt(bp.v);
+  gf="";
+  // globe
+  const gl={};orders.filter(o=>o.time>=r30.getTime()&&o.cc&&GEO[o.cc]).forEach(o=>{(gl[o.cc]??={cc:o.cc,n:0}).n++});
+  gpts=Object.values(gl).sort((a,b)=>b.n-a.n);$("ge").hidden=gpts.length>0;
+  $("gSub").textContent=gpts.length?gpts.length+(gpts.length>1?" countries":" country"):"Last 30 days";
+  $("flags").innerHTML=gpts.slice(0,15).map(p=>`<span class="flag"><em>${flag(p.cc)}</em>${esc(cname(p.cc))}<b>${p.n}</b></span>`).join("");
+  // statement grouped by day
+  const ALL=feedItems(by).filter(e=>chip==="all"||e.k===chip),F=ALL.slice(0,shown);let html="",lastD="",grp=[];
+  const flush=()=>{if(grp.length)html+=`<div class="list">${grp.join("")}</div>`;grp=[]};
+  F.forEach(e=>{const dl=dayLabel(e.t);if(dl!==lastD){flush();const dk=dkey(new Date(e.t));html+=`<div class="day"><span>${esc(dl)}</span><span>${esc(short(sumDay(by[dk])))}</span></div>`;lastD=dl}grp.push(txHTML(e))});flush();
+  $("feed").innerHTML=html||`<div class="empty">${S.topic?"No transactions yet.":"Connect live sales in Settings to see transactions."}</div>`;
+  $("more").hidden=ALL.length<=shown;
+  // monthly statement + games
+  const ms=[];for(let i=0;i<12;i++){const a=new Date(now.getFullYear(),now.getMonth()-i,1),b=new Date(now.getFullYear(),now.getMonth()-i+1,0);if(b<firstDay())break;ms.push({l:MON[a.getMonth()]+" "+a.getFullYear()+(i?"":" (so far)"),v:total(by,a,b>now?now:b)})}
+  const mm=Math.max(1,...ms.map(m=>m.v));$("months").innerHTML=ms.map(m=>`<div class="row"><span>${m.l}</span><div class="t"><i style="width:${Math.max(1.5,m.v/mm*100)}%"></i></div><b>${esc(short(m.v))}</b></div>`).join("");
+  const names=[...new Set([...GAMES.map(g=>g.name),...live.map(o=>o.game)])];
+  const c30=r30.getTime(),gi=names.map(n=>{let a=0,l=0;for(const k in by){const v=by[k][n]||0;a+=v;if(pday(k).getTime()>=c30)l+=v}return{n,a,l}}).sort((x,y)=>y.l-x.l);
+  $("gamesD").innerHTML=gi.map(({n,a,l})=>{const g=gByName(n),items={};live.filter(o=>o.game===n).forEach(o=>{(items[o.item]??={c:0,r:0}).c++;items[o.item].r+=cutR(o)});
+    const top=Object.entries(items).sort((x,y)=>y[1].r-x[1].r).slice(0,5);
+    return`<div class="card"><div class="gh">${icon(n)}<div><b>${esc(n)}</b><span class="lbl">${Math.round(share(n)*100)}% share</span>${g?` · <a href="https://www.roblox.com/games/${esc(g.placeId)}">Open on Roblox</a>`:""}</div></div>
+    <div class="trio"><div><span class="lbl">30 days</span><b>${esc(short(l))}</b></div><div><span class="lbl">All time</span><b>${esc(short(a))}</b></div><div><span class="lbl">Live sales</span><b>${live.filter(o=>o.game===n).length}</b></div></div>
+    ${top.map(([k,v])=>`<div class="row"><span>${esc(k)}</span><div class="t"><i style="width:${v.r/top[0][1].r*100}%"></i></div><b>${v.c}× · ${esc(short(v.r))}</b></div>`).join("")}</div>`}).join("");
+  $("shares").innerHTML=Object.keys(S.shares).map(n=>`<div class="sh">${icon(n)}<span>${esc(n)}</span><input type="number" inputmode="decimal" data-g="${esc(n)}" value="${S.shares[n]}" aria-label="Share % for ${esc(n)}"></div>`).join("");
+  $("curBtn").textContent=SYM[S.cur];$("bell").classList.toggle("on",!!S.alerts);
+  gf=keepGF;
+}
+
+// ---------- events ----------
+$("plates").addEventListener("click",e=>{const b=e.target.closest(".cell");if(b){S.per=b.dataset.p;save();render()}});
+$("per").addEventListener("click",e=>{const b=e.target.closest("button");if(b){S.per=b.dataset.p;save();render()}});
+$("gchips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;gf=b.dataset.g;render()});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;chip=b.dataset.k;shown=14;$("chips").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
+$("more").onclick=()=>{shown+=20;render()};
+$("curBtn").onclick=()=>{S.cur={EUR:"R",R:"USD",USD:"EUR"}[S.cur];save();render()};
+function enableAlerts(){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume()}catch{}
+  S.alerts=true;if("Notification"in window&&Notification.permission==="default")Notification.requestPermission().catch(()=>{});render()}
+$("bell").onclick=()=>{if(S.alerts){S.alerts=false;render();return}enableAlerts();chime()};
+$("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll(".scr").forEach(s=>s.classList.toggle("act",s.id==="s-"+b.dataset.s));
+  document.querySelectorAll("nav button").forEach(x=>x.setAttribute("aria-current",x===b));scrollTo(0,0);if(b.dataset.s==="home")drawBars()});
+$("save").onclick=()=>{const t=$("topic").value.trim();if(t!==S.topic){S.topic=t;S.lastId=""}save();connect();enableAlerts();$("save").textContent="Saved ✓";setTimeout(()=>$("save").textContent="Save and connect",2000)};
+["cut","devex","fx"].forEach(k=>{$(k).value=S[k];$(k).onchange=()=>{const v=parseFloat($(k).value);if(!isNaN(v)){S[k]=v;save();render()}}});
+$("goal").value=S.goal||"";$("goal").placeholder="Automatic (30-day average)";$("goal").onchange=()=>{const v=parseFloat($("goal").value);S.goal=isNaN(v)?0:v;save();render()};
+$("shares").addEventListener("change",e=>{const g=e.target.dataset.g,v=parseFloat(e.target.value);if(g&&!isNaN(v)){S.shares[g]=v;save();render()}});
+const DEMO=[["Blulost","BE"],["kayla09","US"],["xXNoob","BR"],["Rizzler7","GB"],["mika_fi","FI"],["tanaka","JP"],["leo.mx","MX"],["anouk","NL"],["ahmed99","MA"],["jules","FR"],["sofiaa","PH"],["ozzie","AU"]];
+$("test").onclick=async()=>{enableAlerts();const[b,cc]=DEMO[Math.floor(Math.random()*DEMO.length)],g=GAMES[Math.floor(Math.random()*GAMES.length)];
+  if(!S.topic){add({id:"demo"+Date.now(),time:Date.now(),game:g.name,buyer:b,cc,item:"VIP",price:299,type:"pass",test:true},true);render();return}
+  $("test").textContent="Sending…";
+  try{await fetch("https://ntfy.sh/",{method:"POST",body:JSON.stringify({topic:S.topic,title:"💸 "+g.name,message:b+" "+flag(cc)+" bought VIP for R$ 299",tags:["pass","test"]})});$("test").textContent="Sent ✓ Check your phone"}
+  catch{$("test").textContent="Couldn't send. Check your internet."}setTimeout(()=>$("test").textContent="Send a test sale",4000)};
+$("copy").onclick=async()=>{const csv="time,game,buyer,country,item,type,robux_price,your_robux,eur\n"+orders.map(o=>[new Date(o.time).toLocaleString("nl-BE"),o.game,o.buyer,o.cc,o.item,o.type,o.price,Math.round(cutR(o)),(cutR(o)*S.devex*S.fx).toFixed(2)].map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");
+  try{await navigator.clipboard.writeText(csv);$("copy").textContent="Copied ✓"}catch{$("copy").textContent="Copy was blocked"}setTimeout(()=>$("copy").textContent="Copy all sales (CSV)",2500)};
+let armed=false;$("clear").onclick=()=>{if(!armed){armed=true;$("clear").textContent="Tap again to clear";setTimeout(()=>{armed=false;$("clear").textContent="Clear live sales on this phone"},3000);return}orders=[];save();render();$("clear").textContent="Cleared"};
+
+$("vol").value=S.vol;$("vol").oninput=()=>{S.vol=+$("vol").value;save()};$("vol").onchange=()=>{unlockAudio();chime()};
+function unlockAudio(){try{audio=audio||new(window.AudioContext||window.webkitAudioContext)();audio.resume()}catch{}}
+renderSounds();
+$("sounds").addEventListener("click",e=>{const pb=e.target.closest(".play");if(pb){e.preventDefault();unlockAudio();if(pb.dataset.k==="custom"&&!customURL){$("sndFile").click();return}chime(pb.dataset.k);return}});
+$("sounds").addEventListener("change",e=>{const v=e.target.value;if(v==="custom"&&!customURL){$("sndFile").click();return}S.sound=v;save();unlockAudio();chime(v);renderSounds()});
+$("sounds").addEventListener("click",e=>{const l=e.target.closest(".snd");if(l&&l.querySelector("input").value==="custom"&&customURL&&e.target.closest("small"))$("sndFile").click()});
+$("sndFile").onchange=()=>{const f=$("sndFile").files[0];if(!f)return;if(f.size>1.5e6){alertMsg("That file is too big. Pick one under 1.5 MB.");return}
+  const rd=new FileReader();rd.onload=()=>{customURL=rd.result;try{localStorage.setItem("sndCustom",customURL)}catch{alertMsg("Couldn't save that sound on this phone.");return}S.sound="custom";save();renderSounds();chime("custom")};rd.readAsDataURL(f)};
+function alertMsg(t){const el=document.createElement("div");el.className="toast";el.innerHTML=`<span></span><div class="t"><b>Sound not saved</b>${esc(t)}</div><span></span>`;$("toasts").prepend(el);setTimeout(()=>el.remove(),4000)}
+$("topic").value=S.topic;
+render();connect();setInterval(render,60000);
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+}
+</script>
+</body>
+</html>
